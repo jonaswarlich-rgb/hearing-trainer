@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zufall</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <a href="index.html">Start</a>
+    <a href="kacheln.html">Kacheln</a>
+    <a href="zufall.html">Zufall</a>
+  </nav>
+  <main>
+    <h1>Zufall</h1>
+    <button id="questionMark" style="font-size:3em; padding:1em; border-radius:15px;">?</button>
+    <div id="choices" style="display:none; margin-top:2em;"></div>
+  </main>
+  <script>
+    let tiles = [];
+    async function init(){
+      const res = await fetch('manifest.json');
+      tiles = await res.json();
+      document.getElementById('questionMark').onclick = playRandom;
+    }
+    function playRandom(){
+      if(!tiles.length) return;
+      const idx = Math.floor(Math.random()*tiles.length);
+      const correct = tiles[idx];
+      let choices = [correct];
+      while(choices.length < 3){
+        const r = tiles[Math.floor(Math.random()*tiles.length)];
+        if(!choices.includes(r)) choices.push(r);
+      }
+      choices = choices.sort(()=>Math.random()-0.5);
+      document.getElementById('choices').innerHTML = '';
+      choices.forEach(ch => {
+        const img = document.createElement('img');
+        img.src = ch.image;
+        img.alt = ch.name;
+        img.style.width = '150px';
+        img.style.height = '150px';
+        img.style.objectFit = 'cover';
+        img.style.borderRadius = '15px';
+        img.style.margin = '1em';
+        img.onclick = () => {
+          if(ch === correct){
+            img.style.border = '4px solid green';
+            setTimeout(()=>{
+              document.getElementById('choices').style.display = 'none';
+              document.getElementById('questionMark').style.display = 'inline-block';
+            },700);
+          } else {
+            img.style.opacity = 0.3;
+          }
+        };
+        document.getElementById('choices').appendChild(img);
+      });
+      document.getElementById('questionMark').style.display = 'none';
+      document.getElementById('choices').style.display = 'block';
+      new Audio(correct.audio).play();
+    }
+    init();
+  </script>
+</body>
+</html>

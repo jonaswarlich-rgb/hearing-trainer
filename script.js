@@ -1,0 +1,1 @@
+console.log("Hearing Trainer script loaded");

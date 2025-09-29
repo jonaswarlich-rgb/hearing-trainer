@@ -1,0 +1,4 @@
+[
+  { "name": "dog", "image": "media/images/dog.jpg", "audio": "media/audio/dog.mp3" },
+  { "name": "cat", "image": "media/images/cat.jpg", "audio": "media/audio/cat.mp3" }
+]

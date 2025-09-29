@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kacheln</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Start</a>
+    <a href="kacheln.html">Kacheln</a>
+    <a href="zufall.html">Zufall</a>
+  </nav>
+  <main>
+    <h1>Kacheln</h1>
+    <div id="tiles" class="tiles"></div>
+  </main>
+  <script>
+    async function loadTiles(){
+      const res = await fetch('manifest.json');
+      const data = await res.json();
+      const container = document.getElementById('tiles');
+      data.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'tile';
+        const img = document.createElement('img');
+        img.src = item.image;
+        img.alt = item.name;
+        img.style.width = '150px';
+        img.style.height = '150px';
+        img.style.objectFit = 'cover';
+        img.style.borderRadius = '15px';
+        div.appendChild(img);
+        div.onclick = () => {
+          const audio = new Audio(item.audio);
+          audio.play();
+        };
+        container.appendChild(div);
+      });
+    }
+    loadTiles();
+  </script>
+</body>
+</html>
