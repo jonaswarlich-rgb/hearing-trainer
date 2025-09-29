@@ -19,7 +19,7 @@
   </main>
   <script>
     async function loadTiles(){
-      const res = await fetch('manifest.json');
+      const res = await fetch('/manifest');
       const data = await res.json();
       const container = document.getElementById('tiles');
       data.forEach(item => {
