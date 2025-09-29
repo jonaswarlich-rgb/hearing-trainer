@@ -1,3 +1,8 @@
+
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}/`);
+=======
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -50,4 +55,5 @@ app.use(express.static(__dirname));
 
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}/`);
+>>>>>>> 44f96c9b6214d01dc84678cd29227b46a11afa32
 });
